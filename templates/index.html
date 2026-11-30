@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arithmetic Expression Calculator — TEAM interpreter</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 760px; margin: 0 auto;
+         padding: 24px 16px; background: #f6f7f9; color: #222; }
+  h1 { font-size: 26px; margin-bottom: 2px; }
+  .sub { color: #555; margin-top: 0; }
+  form { background: #fff; padding: 18px; border-radius: 10px;
+         box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+  input[type=text] { width: 100%; font-size: 20px; padding: 10px;
+                     box-sizing: border-box; border: 1px solid #bbb;
+                     border-radius: 6px; }
+  button { margin-top: 12px; font-size: 17px; padding: 10px 22px;
+           background: #1a73e8; color: #fff; border: 0; border-radius: 6px;
+           cursor: pointer; }
+  button:hover { background: #155cb0; }
+  .examples { margin-top: 10px; font-size: 14px; color: #555; }
+  .examples a { display: inline-block; margin: 3px 4px 0 0; padding: 4px 10px;
+                background: #e8f0fe; color: #1a73e8; border-radius: 20px;
+                text-decoration: none; font-family: monospace; }
+  .box { background: #fff; padding: 18px; border-radius: 10px;
+         box-shadow: 0 1px 4px rgba(0,0,0,.12); margin-top: 16px; }
+  .result { font-size: 34px; font-weight: bold; color: #137333; }
+  .error { color: #b3261e; font-weight: bold; }
+  table { border-collapse: collapse; }
+  td, th { border: 1px solid #ccc; padding: 5px 12px; text-align: left; }
+  th { background: #eef2f7; }
+  pre { background: #f1f3f4; padding: 12px; border-radius: 6px;
+        overflow-x: auto; }
+  code { font-size: 15px; }
+  .how { font-size: 15px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<h1>Arithmetic Expression Calculator</h1>
+<p class="sub">CSE 324 Compiler Design (Section 6), BUBT &mdash; <b>TEAM interpreter</b><br>
+SAIF SIAM (20244103238) &middot; TAMIM MIA (20244103209) &middot; Farzana Shanjida Shinzu (20244103115)</p>
+
+<form method="post">
+  <label for="expr"><b>Type an expression</b> (supports + &minus; * / ( ) and decimals)</label><br><br>
+  <input type="text" id="expr" name="expression" value="{{ expression }}"
+         placeholder="e.g. (2+3)*4" autocomplete="off" autofocus>
+  <button type="submit">Calculate</button>
+  <div class="examples">Try:
+    {% for ex in examples %}
+      <a href="#" onclick="document.getElementById('expr').value='{{ ex }}'; return false;">{{ ex }}</a>
+    {% endfor %}
+  </div>
+</form>
+
+{% if error %}
+<div class="box"><p class="error">Error: {{ error }}</p></div>
+{% endif %}
+
+{% if result is not none %}
+<div class="box">
+  <div><b>{{ expression }}</b> =</div>
+  <div class="result">{{ result }}</div>
+</div>
+
+<div class="box">
+  <h3>Step 1 &mdash; Tokens (lexer output)</h3>
+  <table>
+    <tr><th>#</th><th>Type</th><th>Text</th></tr>
+    {% for t in tokens %}
+    <tr><td>{{ loop.index }}</td><td><code>{{ t.type }}</code></td><td><code>{{ t.text }}</code></td></tr>
+    {% endfor %}
+  </table>
+</div>
+
+<div class="box">
+  <h3>Step 2 &mdash; Parse tree (parser output)</h3>
+  <pre>{{ tree_text }}</pre>
+  <p>The tree is read bottom-up: leaves are numbers, each inner node is one
+  operation. The evaluator walks this tree and computes the result.</p>
+</div>
+{% endif %}
+
+<div class="box how">
+  <h3>How it works</h3>
+  <ol>
+    <li><b>Lexer</b> (<code>calculator.c</code>): reads the text and cuts it into
+        tokens &mdash; numbers, +, &minus;, *, /, ( , ).</li>
+    <li><b>Parser</b>: recursive descent, follows the grammar
+        <code>expr &rarr; term ((+|&minus;) term)*</code>,
+        <code>term &rarr; factor ((*|/) factor)*</code>,
+        <code>factor &rarr; &minus;factor | NUMBER | ( expr )</code>,
+        and builds an abstract syntax tree (AST).</li>
+    <li><b>Evaluator</b>: walks the AST and computes the value. It reports
+        division by zero and other errors clearly.</li>
+    <li><b>Web UI</b> (<code>app.py</code>, Flask): this page. It sends your
+        expression to the C program and shows the result, tokens, and tree.</li>
+  </ol>
+  <p>Operators: <code>+ &nbsp;&minus; &nbsp;* &nbsp;/ &nbsp;( )</code> &middot; unary minus
+     (&minus;5) &middot; decimals (2.5) &middot; spaces are ignored.</p>
+</div>
+</body>
+</html>
