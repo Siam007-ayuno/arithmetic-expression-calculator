@@ -1,0 +1,8 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.env
+
+# Compiled C binary (build it with gcc, see README.md)
+calculator
