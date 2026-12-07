@@ -14,7 +14,16 @@ void yyerror(const char *s);
 %%
 
 input:
-    expr            { printf("Result: %g\n", $1); }
+    /* empty */
+  | input line
+    ;
+
+line:
+    '\n'            { printf("Enter an arithmetic expression: ");
+                      fflush(stdout); }
+  | expr '\n'       { printf("Result: %g\n", $1);
+                      printf("Enter an arithmetic expression: ");
+                      fflush(stdout); }
     ;
 
 expr:
@@ -41,5 +50,6 @@ void yyerror(const char *s) {
 
 int main(void) {
     printf("Enter an arithmetic expression: ");
+    fflush(stdout);
     return yyparse();
 }
