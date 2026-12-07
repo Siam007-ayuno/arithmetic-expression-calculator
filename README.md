@@ -103,3 +103,19 @@ gcc -Wall -Wextra -O2 -o calculator calculator.c
 - **SAIF SIAM** — project design, parser & evaluator (C), report
 - **TAMIM MIA** — lexer (C), testing
 - **Farzana Shanjida Shinzu (20244103115)** — Flask web interface, documentation
+
+## Flex + Bison version
+
+As required by the course teacher, the `flex-bison/` folder contains the same
+calculator built with Flex (lexer, `calculator.l`) and Bison (parser, `calculator.y`).
+
+Run it with one command (Linux lab or MSYS2 on Windows):
+
+```bash
+cd flex-bison
+bash run.sh
+```
+
+Or manually: `bison -d calculator.y && flex calculator.l && gcc calculator.tab.c lex.yy.c -o calculator_fb && ./calculator_fb`
+
+Proposal and viva sheet are in `docs/`.
