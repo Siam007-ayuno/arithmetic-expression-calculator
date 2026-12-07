@@ -102,7 +102,7 @@ gcc -Wall -Wextra -O2 -o calculator calculator.c
 
 - **SAIF SIAM** — project design, parser & evaluator (C), report
 - **TAMIM MIA** — lexer (C), testing
-- **Farzana Shanjida Shinzu (20244103115)** — Flask web interface, documentation
+- **Farzana Shanjida Shinzu (20244103115)** — lexer, documentation
 
 ## Flex + Bison version
 
